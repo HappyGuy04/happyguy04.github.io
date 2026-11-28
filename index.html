@@ -547,6 +547,7 @@
     transform: translateY(-3px);
     background: rgba(255,255,255,0.12);
     border-color: var(--dot);
+    box-shadow: 0 10px 26px color-mix(in srgb, var(--dot) 35%, transparent);
   }
   .link:hover::after { opacity: 1; transform: translateX(0); }
 
@@ -554,6 +555,11 @@
   .link.roblox  { --dot: #e2231a; }
   .link.discord { --dot: #5865f2; }
   .link.twitter { --dot: #1d9bf0; }
+  .link.twitch  { --dot: #9146ff; }
+  .link.tiktok  { --dot: #25f4ee; }
+  .link.laby    { --dot: #55d65b; }
+  .link.xbox    { --dot: #52b043; }
+  .link.reddit  { --dot: #ff4500; }
 
   footer {
     text-align: center;
@@ -572,48 +578,113 @@
   .fans .reveal:nth-child(2) { transition-delay: 0.1s; }
   .fans .reveal:nth-child(3) { transition-delay: 0.2s; }
   .fans .reveal:nth-child(4) { transition-delay: 0.3s; }
-  .facts .reveal:nth-child(2), .goals .reveal:nth-child(2), .stack .reveal:nth-child(2) { transition-delay: 0.1s; }
-  .facts .reveal:nth-child(3), .goals .reveal:nth-child(3), .stack .reveal:nth-child(3) { transition-delay: 0.2s; }
+  .facts .reveal:nth-child(2), .goals .reveal:nth-child(2), .stack .reveal:nth-child(2), .buddies .reveal:nth-child(2) { transition-delay: 0.1s; }
+  .facts .reveal:nth-child(3), .goals .reveal:nth-child(3), .stack .reveal:nth-child(3), .buddies .reveal:nth-child(3) { transition-delay: 0.2s; }
   .facts .reveal:nth-child(4), .goals .reveal:nth-child(4) { transition-delay: 0.3s; }
 
   /* once revealed, hover effects should be snappy (not delayed by the reveal timing) */
   .goal.reveal.visible, .fact.reveal.visible { transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.8s ease; transition-delay: 0s; }
+  .buddy.reveal.visible { transition: transform 0.35s cubic-bezier(.2, .8, .2, 1), border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.8s ease; transition-delay: 0s; }
 
-  /* ---------- Friends ---------- */
-  .friends { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
-  .friend {
+  /* ---------- Friends: little profile cards ---------- */
+  .buddies {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 52px 20px;
+    padding-top: 34px;
+  }
+  .buddy {
     --c: 112, 161, 226;
-    display: flex; align-items: center; gap: 14px;
-    padding: 16px 18px;
-    border-radius: 18px;
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    color: var(--text);
-    text-decoration: none;
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center;
+    padding: 54px 20px 22px;
+    border-radius: 22px;
+    background: linear-gradient(180deg, rgba(var(--c), 0.2), var(--card) 62%);
+    border: 1px solid rgba(var(--c), 0.42);
   }
-  .friend.purple { --c: 194, 104, 236; }
-  .friend:hover, .friend:focus-visible {
-    transform: translateY(-5px);
-    border-color: rgb(var(--c));
-    box-shadow: 0 14px 34px rgba(var(--c), 0.28);
-    outline: none;
+  .buddy::before {   /* animated bar along the top, same as the goals */
+    content: "";
+    position: absolute; left: 0; top: 0; height: 3px; width: 100%;
+    border-radius: 22px 22px 0 0;
+    background: linear-gradient(90deg, transparent, rgb(var(--c)), var(--accent-2), transparent);
+    background-size: 200% 100%;
+    animation: bar 3.5s linear infinite;
   }
-  .pfp {
-    position: relative; flex: none;
-    width: 54px; height: 54px; border-radius: 50%;
+  .buddy:hover { transform: translateY(-8px) rotate(-0.6deg); border-color: rgb(var(--c)); box-shadow: 0 20px 44px rgba(var(--c), 0.34); }
+
+  .b-pfp {
+    position: absolute; left: 50%; top: -38px;
+    width: 80px; height: 80px; margin-left: -40px;
+    border-radius: 50%;
     display: grid; place-items: center;
-    font-weight: 800; font-size: 1.3rem;
+    font-weight: 800; font-size: 2rem;
     color: #0a1226;
     background: linear-gradient(135deg, rgb(var(--c)), var(--accent-2));
+    box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px rgba(var(--c), 0.8), 0 10px 24px rgba(var(--c), 0.45);
     overflow: hidden;
-    transition: transform 0.3s cubic-bezier(.3, 1.6, .5, 1);
+    transition: transform 0.4s cubic-bezier(.3, 1.6, .5, 1);
   }
-  .pfp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .friend:hover .pfp { transform: rotate(-8deg) scale(1.12); }
-  .f-text { display: flex; flex-direction: column; min-width: 0; }
-  .f-name { font-weight: 700; }
-  .f-note { color: var(--muted); font-size: 0.85rem; }
+  .b-pfp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .buddy:hover .b-pfp { transform: scale(1.14) rotate(-8deg); }
+
+  .b-alias { font-size: 1.3rem; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+  .b-real  { color: rgb(var(--c)); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 2px; }
+  .b-handle {
+    appearance: none; cursor: pointer;
+    margin-top: 12px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(var(--c), 0.5);
+    background: rgba(var(--c), 0.12);
+    color: var(--text);
+    font: inherit; font-size: 0.85rem; font-weight: 600;
+    overflow-wrap: anywhere;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .b-handle:hover { background: rgba(var(--c), 0.3); transform: scale(1.05); }
+  .b-quote {
+    position: relative;
+    margin-top: 18px;
+    padding: 12px 16px;
+    width: 100%;
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(var(--c), 0.25);
+    color: var(--text);
+    font-size: 0.98rem; font-style: italic; line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .b-quote::before {   /* little speech-bubble tail */
+    content: "";
+    position: absolute; left: 50%; top: -7px; margin-left: -6px;
+    width: 12px; height: 12px;
+    background: #0d1426;
+    border-left: 1px solid rgba(var(--c), 0.25);
+    border-top: 1px solid rgba(var(--c), 0.25);
+    transform: rotate(45deg);
+  }
+  .b-quote.empty { color: var(--muted); font-size: 0.9rem; }
+
+  /* Jordan has two accounts, so he gets one wide card with both */
+  .buddy.duo { grid-column: 1 / -1; padding-top: 30px; }
+  .buddy.duo .b-real { margin: 0 0 4px; font-size: 0.8rem; }
+  .personas { display: flex; flex-wrap: wrap; justify-content: center; gap: 56px 28px; width: 100%; margin-top: 8px; }
+  .persona {
+    --c: 255, 90, 90;
+    position: relative;
+    flex: 1 1 250px; max-width: 340px;
+    display: flex; flex-direction: column; align-items: center;
+    padding-top: 46px; margin-top: 30px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(var(--c), 0.16), transparent 70%);
+    border: 1px solid rgba(var(--c), 0.35);
+    padding-bottom: 18px; padding-left: 14px; padding-right: 14px;
+  }
+  .persona .b-pfp { top: -38px; }
+  .persona:hover .b-pfp { transform: scale(1.14) rotate(-8deg); }
+  .duo-sep { align-self: center; font-size: 1.6rem; color: var(--muted); }
+  @media (max-width: 640px) { .duo-sep { display: none; } }
 
   /* ---------- Easter eggs ---------- */
   .avatar { user-select: none; }
@@ -670,8 +741,8 @@
     --accent-3: #7a1fff;
     --purple: #ff2bd6;
   }
-  html.retro .fan-group.blue, html.retro .friend, html.retro .fact, html.retro .goal { --c: 0, 229, 255; }
-  html.retro .fan-group.purple, html.retro .friend.purple, html.retro .fact.purple, html.retro .goal.purple { --c: 255, 43, 214; }
+  html.retro .fan-group.blue, html.retro .fact, html.retro .goal { --c: 0, 229, 255; }
+  html.retro .fan-group.purple, html.retro .fact.purple, html.retro .goal.purple { --c: 255, 43, 214; }
 
   html.retro body {
     background: linear-gradient(180deg, #0d0221 0%, #1d0b4a 40%, #4b1a8a 68%, #b0208f 100%) fixed;
@@ -726,7 +797,7 @@
   /* pixel font for titles (loaded only when the secret is found) */
   html.retro h1, html.retro h2, html.retro .fan-group h3, html.retro .now .label,
   html.retro .tile .kind, html.retro .tile .name, html.retro .car .small, html.retro .car .name,
-  html.retro .f-name, html.retro .link, html.retro .toast, html.retro .tagline,
+  html.retro .b-alias, html.retro .b-real, html.retro .b-handle, html.retro .link, html.retro .toast, html.retro .tagline,
   html.retro .fact .k, html.retro .fact .v, html.retro .goal h3, html.retro .l-label, html.retro .l-title {
     font-family: "Press Start 2P", "Courier New", monospace;
     font-weight: 400;
@@ -737,7 +808,8 @@
   html.retro .fan-group h3 { font-size: 0.7rem; text-transform: uppercase; }
   html.retro .tile .name { font-size: 0.6rem; line-height: 1.5; }
   html.retro .car .name { font-size: clamp(0.9rem, 3vw, 1.3rem); line-height: 1.5; }
-  html.retro .f-name { font-size: 0.7rem; line-height: 1.5; }
+  html.retro .b-alias { font-size: 0.8rem; line-height: 1.5; }
+  html.retro .b-real, html.retro .b-handle { font-size: 0.55rem; line-height: 1.8; }
   html.retro .link { font-size: 0.7rem; text-transform: uppercase; }
   html.retro .toast { font-size: 0.65rem; border-radius: 4px; border-color: var(--accent); }
   html.retro .fact .k, html.retro .goal h3, html.retro .l-label { font-size: 0.55rem; line-height: 1.8; }
@@ -745,14 +817,14 @@
   html.retro .goal p { font-size: 0.9rem; }
 
   /* chunky neon boxes */
-  html.retro .tile, html.retro .friend, html.retro .car, html.retro .now,
+  html.retro .tile, html.retro .buddy, html.retro .persona, html.retro .b-quote, html.retro .b-handle, html.retro .car, html.retro .now,
   html.retro .link, html.retro .swatch, html.retro .fact, html.retro .goal, html.retro .listen { border-radius: 4px; }
-  html.retro .avatar { border-radius: 10px; }
-  html.retro .tile, html.retro .friend, html.retro .fact, html.retro .goal {
+  html.retro .avatar, html.retro .b-pfp { border-radius: 10px; }
+  html.retro .tile, html.retro .fact, html.retro .goal, html.retro .buddy {
     border-color: rgb(var(--c));
     box-shadow: 0 0 14px rgba(var(--c), 0.45), inset 0 0 14px rgba(var(--c), 0.15);
   }
-  html.retro .friend:hover, html.retro .friend:focus-visible, html.retro .fact:hover, html.retro .goal:hover {
+  html.retro .buddy:hover, html.retro .fact:hover, html.retro .goal:hover {
     box-shadow: 0 0 26px rgba(var(--c), 0.8), inset 0 0 14px rgba(var(--c), 0.25);
   }
   html.retro .car { border-color: var(--accent); box-shadow: 0 0 16px rgba(0, 229, 255, 0.4); }
@@ -1024,34 +1096,85 @@
     </div>
   </section>
 
-  <!-- EDIT ME: your friends. Copy a whole <a class="friend"> block to add more.
-       Only add people who are OK with being on your page.
-       href = their link (YouTube, Roblox, etc.). Use class "blue" or "purple" for the color.
-       Picture: upload one to the images folder and change the src. With no picture,
-       the first letter of the name shows instead. -->
+  <!-- FRIENDS. Each <div class="buddy"> is one friend's card. Copy a whole block to add someone.
+       style="--c: R, G, B"  = that friend's colour (change the three numbers)
+       b-pfp                 = picture: upload images/<Name>.png. With no picture, the letter shows.
+       b-alias               = their online name, b-real = their real first name
+       data-copy / button    = their @handle. Tapping it copies it. (If you know which site it's from,
+                               you can swap the <button> for an <a href="..."> and keep class="b-handle".)
+       b-quote               = their line. For no quote, use class="b-quote empty" like Jakob and Lane.
+       Only add people who are OK with being on your page. -->
   <section>
     <h2 class="reveal">My <span>friends</span></h2>
-    <div class="friends reveal">
-      <a class="friend blue" href="#" target="_blank" rel="noopener">
-        <div class="pfp"><span>F</span><img src="images/Random.png" alt="" onerror="this.remove()"></div>
-        <div class="f-text"><span class="f-name">Random</span><span class="f-note">not anymore</span></div>
-      </a>
-      <a class="friend purple" href="#" target="_blank" rel="noopener">
-        <div class="pfp"><span>F</span><img src="images/BabyGoose.png" alt="" onerror="this.remove()"></div>
-        <div class="f-text"><span class="f-name">BabyGoose</span><span class="f-note">I played pls donate in vr and got friend by many not males</span></div>
-      </a>
-      <a class="friend purple" href="#" target="_blank" rel="noopener">
-        <div class="pfp"><span>F</span><img src="images/Rubiks.png" alt="" onerror="this.remove()"></div>
-        <div class="f-text"><span class="f-name">Rubiks</span><span class="f-note">Developer Friends Right There!</span></div>
-      </a>
-      <a class="friend blue" href="#" target="_blank" rel="noopener">
-        <div class="pfp"><span>F</span><img src="images/JyroPyro.png" alt="" onerror="this.remove()"></div>
-        <div class="f-text"><span class="f-name">JyroPyro</span><span class="f-note">IMA FIRIN MA LAZERRRRRR</span></div>
-      </a>
-      <a class="friend purple" href="#" target="_blank" rel="noopener">
-        <div class="pfp"><span>F</span><img src="images/JSoffer.png" alt="" onerror="this.remove()"></div>
-        <div class="f-text"><span class="f-name">JSoffer</span><span class="f-note">🕹️ CEO of Server Owner Tycoon</span></div>
-      </a>
+    <p class="hint reveal">The people who make this corner of the internet better. Tap a handle to copy it.</p>
+    <div class="buddies">
+
+      <div class="buddy reveal" style="--c: 112, 161, 226">
+        <div class="b-pfp"><span>R</span><img src="images/Random.png" alt="" onerror="this.remove()"></div>
+        <div class="b-alias">Random</div>
+        <div class="b-real">Maxwellis</div>
+        <button class="b-handle" type="button" data-copy="@randomzks_38821">@randomzks_38821</button>
+        <div class="b-quote">“not anymore”</div>
+      </div>
+
+      <div class="buddy reveal" style="--c: 255, 120, 190">
+        <div class="b-pfp"><span>J</span><img src="images/Jakeypoo.png" alt="" onerror="this.remove()"></div>
+        <div class="b-alias">Jakeypoo</div>
+        <div class="b-real">Jakob</div>
+        <button class="b-handle" type="button" data-copy="@jakobsniper">@jakobsniper</button>
+        <div class="b-quote empty">quote coming soon</div>
+      </div>
+
+      <div class="buddy reveal" style="--c: 0, 220, 255">
+        <div class="b-pfp"><span>S</span><img src="images/SpeedMan.png" alt="" onerror="this.remove()"></div>
+        <div class="b-alias">SpeedMan</div>
+        <div class="b-real">Lane</div>
+        <button class="b-handle" type="button" data-copy="@speedman201234">@speedman201234</button>
+        <div class="b-quote empty">quote coming soon</div>
+      </div>
+
+      <div class="buddy reveal" style="--c: 255, 130, 50">
+        <div class="b-pfp"><span>S</span><img src="images/Spencer.png" alt="" onerror="this.remove()"></div>
+        <div class="b-alias">Mr. Who turned off the fire✅</div>
+        <div class="b-real">Spencer</div>
+        <button class="b-handle" type="button" data-copy="@spencman_13">@spencman_13</button>
+        <div class="b-quote">“Who turned off the fire?”</div>
+      </div>
+
+      <div class="buddy reveal" style="--c: 255, 205, 80">
+        <div class="b-pfp"><span>B</span><img src="images/BabyGoose.png" alt="" onerror="this.remove()"></div>
+        <div class="b-alias">BabyGoose</div>
+        <div class="b-real">Chance</div>
+        <button class="b-handle" type="button" data-copy="@babygoose._">@babygoose._</button>
+        <div class="b-quote">“Some people live more in 20 years than others do in 80. It's not the time that matters, it's the person.”</div>
+      </div>
+
+      <div class="buddy reveal" style="--c: 90, 210, 130">
+        <div class="b-pfp"><span>R</span><img src="images/Rubiks.png" alt="" onerror="this.remove()"></div>
+        <div class="b-alias">Rubiks</div>
+        <button class="b-handle" type="button" data-copy="@justrubiks">@justrubiks</button>
+        <div class="b-quote">“The/Guy/Who/Asked”</div>
+      </div>
+
+      <!-- Jordan has two accounts, so one wide card holds both -->
+      <div class="buddy duo reveal" style="--c: 194, 104, 236">
+        <div class="b-real">Jordan · two accounts</div>
+        <div class="personas">
+          <div class="persona" style="--c: 255, 80, 80">
+            <div class="b-pfp"><span>J</span><img src="images/JyroPyro.png" alt="" onerror="this.remove()"></div>
+            <div class="b-alias">JyroPyro</div>
+            <button class="b-handle" type="button" data-copy="@jyropyro2">@jyropyro2</button>
+            <div class="b-quote">“IMA FIRIN MA LAZERRRRRR”</div>
+          </div>
+          <div class="persona" style="--c: 194, 104, 236">
+            <div class="b-pfp"><span>J</span><img src="images/JSoffer.png" alt="" onerror="this.remove()"></div>
+            <div class="b-alias">JSoffer</div>
+            <button class="b-handle" type="button" data-copy="@jsoffer">@jsoffer</button>
+            <div class="b-quote">🕹️ CEO of Server Owner Tycoon!</div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -1072,9 +1195,14 @@
     <h2 class="reveal">Find <span>me</span></h2>
     <div class="links reveal">
       <a class="link youtube" href="https://youtube.com/@StillHappyGuy" target="_blank" rel="noopener">YouTube</a>
-      <a class="link roblox"  href="https://roblox.com/users/9917734971" target="_blank" rel="noopener">Roblox</a>
-      <a class="link discord" href="https://discord.com/users/1316971645088432200" target="_blank" rel="noopener">Discord</a>
+      <a class="link twitch"  href="https://www.twitch.tv/stillhappyguy" target="_blank" rel="noopener">Twitch</a>
+      <a class="link tiktok"  href="https://www.tiktok.com/@stillhappyguy" target="_blank" rel="noopener">TikTok</a>
       <a class="link twitter" href="https://x.com/StillHappyGuy" target="_blank" rel="noopener">Twitter / X</a>
+      <a class="link roblox"  href="https://roblox.com/users/9917734971" target="_blank" rel="noopener">Roblox</a>
+      <a class="link laby"    href="https://laby.net/@4HappyGuy" target="_blank" rel="noopener">Minecraft (Laby)</a>
+      <a class="link xbox"    href="https://play.xbox.com/user/HappyGuy045508" target="_blank" rel="noopener">Xbox</a>
+      <a class="link discord" href="https://discord.com/users/1316971645088432200" target="_blank" rel="noopener">Discord</a>
+      <a class="link reddit"  href="https://www.reddit.com/user/HappyGuy_04/" target="_blank" rel="noopener">Reddit</a>
     </div>
   </section>
 
@@ -1385,6 +1513,21 @@
       ], { duration: 1100 + Math.random() * 700, easing: "cubic-bezier(.1,.6,.3,1)" }).onfinish = () => piece.remove();
     }
   }
+
+  /* ---- Tap a friend's @handle to copy it ---- */
+  document.querySelectorAll(".b-handle").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const handle = btn.dataset.copy || btn.textContent;
+      try {
+        await navigator.clipboard.writeText(handle);
+        toast("Copied " + handle);
+      } catch (err) {
+        toast(handle);
+      }
+      const r = btn.getBoundingClientRect();
+      confetti(r.left + r.width / 2, r.top + r.height / 2, 12);
+    });
+  });
 
   /* ---- Click the avatar 5 times quickly ---- */
   let avatarClicks = 0, avatarTimer;
