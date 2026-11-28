@@ -6,6 +6,11 @@
 <title>HappyGuy's Website BRUHHHHH</title>
 <meta name="description" content="About me, my favourites, what I'm building, and where to find me online.">
 <meta name="theme-color" content="#70A1E2">
+<meta property="og:title" content="HappyGuy">
+<meta property="og:description" content="Roblox builder, DOORS fan, YouTuber. Come say hi.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 <!-- Tab icon: starts as a blue-to-purple H circle (it stays if you upload no pictures). The script at the bottom swaps in HappyGuy.png, HappyGuyAlt1.png, HappyGuyAlt2.png, ... at random. -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2370A1E2'/%3E%3Cstop offset='1' stop-color='%23c268ec'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='50' fill='url(%23g)'/%3E%3Ctext x='50' y='69' font-size='58' font-weight='800' text-anchor='middle' fill='%230a1226' font-family='system-ui,sans-serif'%3EH%3C/text%3E%3C/svg%3E">
 <style>
@@ -820,6 +825,155 @@
   html.retro .cover { border-radius: 4px; }
   html.retro .listen.playing .cover { border-radius: 50%; }
 
+
+  /* =====================================================
+     EXTRAS: progress bar, nav, spotlight, stars, projects, hero buttons
+     ===================================================== */
+  section[id] { scroll-margin-top: 80px; }
+
+  .progress {
+    position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 9996;
+    transform-origin: 0 50%; transform: scaleX(0);
+    background: linear-gradient(90deg, var(--accent), var(--purple));
+    box-shadow: 0 0 12px var(--purple);
+    pointer-events: none;
+  }
+
+  .nav {
+    position: fixed; top: 14px; left: 50%; z-index: 9995;
+    display: flex; gap: 2px; padding: 5px;
+    max-width: calc(100vw - 20px); overflow-x: auto; scrollbar-width: none;
+    border-radius: 999px;
+    background: rgba(14, 20, 40, 0.72);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border: 1px solid var(--card-border);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    transform: translate(-50%, -90px); opacity: 0; pointer-events: none;
+    transition: transform 0.5s cubic-bezier(.2, .8, .2, 1), opacity 0.4s ease;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+  .nav a {
+    flex: none; padding: 7px 14px; border-radius: 999px;
+    color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 600;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .nav a:hover { color: var(--text); background: rgba(255, 255, 255, 0.08); }
+  .nav a.active { color: #0a1226; background: linear-gradient(135deg, var(--accent-2), var(--accent)); }
+
+  .spot {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(520px circle at var(--sx, 50%) var(--sy, 30%), rgba(112, 161, 226, 0.14), transparent 60%);
+  }
+  #stars { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+
+  .totop {
+    position: fixed; right: 18px; bottom: 18px; z-index: 9995;
+    width: 46px; height: 46px; border-radius: 50%;
+    display: grid; place-items: center;
+    border: 1px solid var(--card-border);
+    background: rgba(14, 20, 40, 0.8);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    color: var(--text); font-size: 1.2rem; cursor: pointer;
+    opacity: 0; transform: translateY(20px); pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .totop.show { opacity: 1; transform: none; pointer-events: auto; }
+  .totop:hover { border-color: var(--purple); box-shadow: 0 8px 24px rgba(194, 104, 236, 0.4); }
+
+  /* soft light that follows the mouse across cards (the script adds the .glint spans) */
+  .car, .link { position: relative; }
+  .glint {
+    position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
+    opacity: 0; transition: opacity 0.3s ease;
+    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.13), transparent 65%);
+  }
+  .has-glint:hover > .glint { opacity: 1; }
+
+  /* hero extras */
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 22px; }
+  .chip {
+    padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+    color: var(--muted); background: var(--card); border: 1px solid var(--card-border);
+  }
+  .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 24px; border-radius: 999px;
+    font-weight: 700; text-decoration: none; color: var(--text);
+    background: var(--card); border: 1px solid var(--card-border);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .btn:hover { transform: translateY(-3px); border-color: var(--accent-2); box-shadow: 0 10px 26px rgba(112, 161, 226, 0.25); }
+  .btn.primary {
+    color: #0a1226; border: 0;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent), var(--purple));
+    box-shadow: 0 10px 30px rgba(194, 104, 236, 0.35);
+  }
+  .btn.primary:hover { box-shadow: 0 14px 36px rgba(194, 104, 236, 0.55); }
+
+  /* projects */
+  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+  .project {
+    --c: 112, 161, 226;
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column; gap: 10px;
+    padding: 24px 24px 22px;
+    border-radius: 20px;
+    background: linear-gradient(160deg, rgba(var(--c), 0.18), var(--card) 62%);
+    border: 1px solid rgba(var(--c), 0.4);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .project.purple { --c: 194, 104, 236; }
+  .project.green  { --c: 90, 210, 130; }
+  .project.orange { --c: 255, 130, 50; }
+  .project.red    { --c: 255, 80, 80; }
+  .project.pink   { --c: 255, 120, 190; }
+  .project:hover { transform: translateY(-6px); border-color: rgb(var(--c)); box-shadow: 0 18px 40px rgba(var(--c), 0.3); }
+  .p-status {
+    align-self: flex-start; display: inline-flex; align-items: center; gap: 8px;
+    padding: 4px 12px; border-radius: 999px;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgb(var(--c)); background: rgba(var(--c), 0.14); border: 1px solid rgba(var(--c), 0.4);
+  }
+  .p-status i { width: 8px; height: 8px; border-radius: 50%; background: rgb(var(--c)); animation: pulse 1.8s ease-out infinite; }
+  .p-status.planned i { animation: none; opacity: 0.5; }
+  .p-title { font-size: 1.3rem; font-weight: 800; line-height: 1.2; }
+  .p-desc { color: var(--muted); font-size: 0.98rem; }
+  .p-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+  .p-tags span { font-size: 0.75rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); color: var(--muted); }
+  .projects .reveal:nth-child(2) { transition-delay: 0.1s; }
+  .projects .reveal:nth-child(3) { transition-delay: 0.2s; }
+  .projects .reveal:nth-child(4) { transition-delay: 0.3s; }
+  .projects .reveal:nth-child(5) { transition-delay: 0.4s; }
+  .projects .reveal:nth-child(6) { transition-delay: 0.5s; }
+  .project.reveal.visible { transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.8s ease; transition-delay: 0s; }
+
+  /* secrets counter in the footer */
+  .secrets {
+    display: inline-block; margin-top: 12px; padding: 5px 14px; border-radius: 999px;
+    border: 1px dashed var(--card-border); font-size: 0.8rem; color: var(--muted);
+    transition: border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .secrets.done { border: 1px solid var(--purple); color: var(--text); box-shadow: 0 0 20px rgba(194, 104, 236, 0.4); }
+
+  @media (max-width: 480px) {
+    .totop { right: 12px; bottom: 12px; }
+    .btn { padding: 11px 20px; }
+  }
+
+  /* 80s mode touches for the new bits */
+  html.retro #stars, html.retro .spot { display: none; }
+  html.retro .project { --c: 0, 229, 255; border-radius: 4px; box-shadow: 0 0 14px rgba(var(--c), 0.45), inset 0 0 14px rgba(var(--c), 0.15); border-color: rgb(var(--c)); }
+  html.retro .project.purple, html.retro .project.orange, html.retro .project.pink { --c: 255, 43, 214; }
+  html.retro .project:hover { box-shadow: 0 0 26px rgba(var(--c), 0.8), inset 0 0 14px rgba(var(--c), 0.25); }
+  html.retro .btn, html.retro .chip, html.retro .nav, html.retro .nav a, html.retro .p-status, html.retro .p-tags span, html.retro .secrets, html.retro .totop { border-radius: 4px; }
+  html.retro .btn, html.retro .chip, html.retro .nav a, html.retro .p-title, html.retro .p-status, html.retro .secrets {
+    font-family: "Press Start 2P", "Courier New", monospace; font-weight: 400;
+  }
+  html.retro .btn, html.retro .chip, html.retro .nav a, html.retro .p-status, html.retro .secrets { font-size: 0.55rem; line-height: 1.8; }
+  html.retro .p-title { font-size: 0.85rem; line-height: 1.5; }
+
   /* Respect people who turn animations off in their device settings */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -829,6 +983,19 @@
 </style>
 </head>
 <body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="spot" id="spot" aria-hidden="true"></div>
+
+<nav class="nav" id="nav" aria-label="Jump to a section">
+  <a href="#about">About</a>
+  <a href="#projects">Projects</a>
+  <a href="#favourites">Favourites</a>
+  <a href="#friends">Friends</a>
+  <a href="#find">Find me</a>
+</nav>
+<button class="totop" id="totop" aria-label="Back to top">&uarr;</button>
 
 <div class="blobs" aria-hidden="true">
   <div class="blob one"></div>
@@ -842,17 +1009,27 @@
     <div class="avatar" id="avatar">H</div>
     <h1>Hey, I'm HappyGuy :D</h1>
     <p class="tagline"><span id="typed"></span><span class="cursor"></span></p>
+    <div class="chips">
+      <span class="chip">🎬 YouTuber</span>
+      <span class="chip">🛠️ Roblox builder</span>
+      <span class="chip">🎸 Punk rock fan</span>
+      <span class="chip">🏎️ Car nerd</span>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="https://youtube.com/@StillHappyGuy" target="_blank" rel="noopener">▶ Watch on YouTube</a>
+      <a class="btn" href="#friends">Meet my friends</a>
+    </div>
     <div class="scroll-hint">scroll down &darr;</div>
   </header>
 
-  <!-- EDIT ME: write a few sentences about yourself -->
-  <section class="about reveal">
+  <!-- EDIT ME: this is a draft I wrote from what's on your page. Make it sound like you. -->
+  <section class="about reveal" id="about">
     <h2>About <span>me</span></h2>
-    <p>I love making things and sharing them with people. Write a sentence or two here about who you are, where you're from, and what you're into.</p>
-    <p>Add another short paragraph if you want.</p>
+    <p>I'm HappyGuy. I make videos, build stuff in Roblox Studio, and spend way too much time in DOORS. I'm always working on something, usually a few things at once.</p>
+    <p>When I'm not building I'm listening to punk rock, dreaming about a Camaro ZL1 1LE, or clicking my Keychron a little too loudly. This whole site is basically me in webpage form, so poke around. There are secrets.</p>
   </section>
 
-  <section>
+  <section id="now">
     <div class="stack">
 
       <div class="now clickable reveal" id="workCard" role="button" tabindex="0" aria-label="Currently working on: A Roblox badge tracker for DOORS. Click to unlock an achievement.">
@@ -880,11 +1057,56 @@
     </div>
   </section>
 
+  <!-- PROJECTS: copy a whole <div class="project"> block to add one, delete any you don't want public.
+       Colour: "project", "project purple", "project green" or "project orange".
+       Status: use <span class="p-status"> for active, <span class="p-status planned"> for ideas. -->
+  <section id="projects">
+    <h2 class="reveal">What I'm <span>building</span></h2>
+    <div class="projects">
+      <div class="project orange reveal">
+        <span class="p-status"><i></i>In progress</span>
+        <div class="p-title">DOORS Badge Tracker</div>
+        <p class="p-desc">Every badge in one place, so you can see what you've earned and what's left to hunt.</p>
+        <div class="p-tags"><span>DOORS</span><span>Tracker</span></div>
+      </div>
+      <div class="project red reveal">
+        <span class="p-status planned"><i></i>Planned</span>
+        <div class="p-title">GRTA</div>
+        <p class="p-desc">Grand Roblox Theft Auto. A big open world with real-feeling water, glass and dirt, and driving that feels good.</p>
+        <div class="p-tags"><span>Roblox</span><span>Open world</span><span>Cars</span></div>
+      </div>
+      <div class="project purple reveal">
+        <span class="p-status"><i></i>In progress</span>
+        <div class="p-title">BloxOS</div>
+        <p class="p-desc">A desktop-OS style game with windows and apps, and eventually a Roblox app running inside it.</p>
+        <div class="p-tags"><span>Roblox</span><span>Simulation</span><span>Luau</span></div>
+      </div>
+      <div class="project reveal">
+        <span class="p-status"><i></i>In progress</span>
+        <div class="p-title">AFTERLIGHT</div>
+        <p class="p-desc">A short narrative adventure about robots, with a companion called M-01 along for the ride.</p>
+        <div class="p-tags"><span>Roblox</span><span>Story</span><span>10–15 min</span></div>
+      </div>
+      <div class="project pink reveal">
+        <span class="p-status planned"><i></i>Concept</span>
+        <div class="p-title">A Movie About 12 Fictional Friends</div>
+        <p class="p-desc">A film about twelve fictional friends. More details coming soon.</p>
+        <div class="p-tags"><span>Film</span><span>Story</span></div>
+      </div>
+      <div class="project green reveal">
+        <span class="p-status"><i></i>Prototype</span>
+        <div class="p-title">CARD DUEL</div>
+        <p class="p-desc">Higher or lower against a bot, with special cards that shake up every round.</p>
+        <div class="p-tags"><span>Roblox</span><span>Card game</span></div>
+      </div>
+    </div>
+  </section>
+
   <!-- Each <a class="slot"> is one card.
        href="..."        = where the card goes when clicked (swap in your own link)
        src="images/..."  = the picture, uploaded to an "images" folder in your repo.
        If the picture is missing, the emoji shows instead. Keep 3 cards per hand. -->
-  <section>
+  <section id="favourites">
     <h2 class="reveal">My <span>favourites</span></h2>
     <p class="hint reveal">Hover over a card to pull it to the front, and click it to open.</p>
 
@@ -1086,7 +1308,7 @@
                                you can swap the <button> for an <a href="..."> and keep class="b-handle".)
        b-quote               = their line. For no quote, use class="b-quote empty" like Jakob and Lane.
        Only add people who are OK with being on your page. -->
-  <section>
+  <section id="friends">
     <h2 class="reveal">My <span>friends</span></h2>
     <p class="hint reveal">The people who make this corner of the internet better. Tap a handle to copy it.</p>
     <div class="buddies">
@@ -1197,7 +1419,7 @@
 
   <!-- EDIT ME: replace each href="#" with your real link.
        Delete any line you don't use, or copy one to add more. -->
-  <section>
+  <section id="find">
     <h2 class="reveal">Find <span>me</span></h2>
     <div class="links reveal">
       <a class="link youtube" href="https://youtube.com/@StillHappyGuy" target="_blank" rel="noopener">YouTube</a>
@@ -1231,13 +1453,15 @@
   </div>
 </div>
 
-<footer>Made with <span id="heart" style="color: var(--purple); cursor: pointer;">♥</span> by happyguy04</footer>
+<footer>Made with <span id="heart" style="color: var(--purple); cursor: pointer;">♥</span> by happyguy04<br><span class="secrets" id="secrets">🔒 Secrets found: 0/7</span></footer>
 
 <script>
   /* EDIT ME: the lines that get typed out under your name */
   const lines = [
     "Roblox builder",
     "DOORS fan",
+    "YouTuber",
+    "Punk rock fan",
     "Building a DOORS badge tracker"
   ];
 
@@ -1481,7 +1705,7 @@
     carBusy = true;
     carCard.classList.add("rev");
     setTimeout(() => carCard.classList.remove("rev"), 450);
-    carSound(1.6);
+    carSound(1.6); foundSecret("car");
     zoomCar(carCard, () => { carBusy = false; });
   }
   carCard.addEventListener("click", launchCar);
@@ -1545,12 +1769,13 @@
       avatarClicks = 0;
       const r = e.currentTarget.getBoundingClientRect();
       confetti(r.left + r.width / 2, r.top + r.height / 2);
-      toast("🎉 You found a secret!");
+      toast("🎉 You found a secret!"); foundSecret("avatar");
     }
   });
 
   /* ---- Click the little heart in the footer ---- */
   document.getElementById("heart").addEventListener("click", (e) => {
+    foundSecret("heart");
     if (reduceMotion) { toast("♥"); return; }
     const r = e.currentTarget.getBoundingClientRect();
     for (let i = 0; i < 8; i++) {
@@ -1576,7 +1801,7 @@
     emo.addEventListener("click", (e) => {
       const r = emo.getBoundingClientRect();
       confetti(r.left + r.width / 2, r.top + r.height / 2, 18);
-      if (emo.textContent.indexOf("🐆") !== -1) toast("🐆 *pounce*");
+      if (emo.textContent.indexOf("🐆") !== -1) { toast("🐆 *pounce*"); foundSecret("leopard"); }
     });
   });
 
@@ -1599,7 +1824,7 @@
     } catch (err) { /* no sound is fine */ }
   }
   function knock() {
-    toast("🚪 knock knock knock...");
+    toast("🚪 knock knock knock..."); foundSecret("doors");
     knockSound();
     if (reduceMotion) return;
     document.querySelector(".wrap").animate([
@@ -1639,6 +1864,7 @@
       fontLoaded = true;
     }
     root.classList.toggle("retro", on);
+    if (on) foundSecret("retro");
     document.title = on ? "★ @HappyGuy! ★ 1985" : originalTitle;
     toast(on ? "📼 1985 mode on. Enter the code again to go back." : "Back to the future ⚡");
     powerUpSound();
@@ -1708,6 +1934,7 @@
     achEl.classList.add("show");
     achSound();
     achTimer = setTimeout(hideAchievement, ACH_SHOW_MS);
+    foundSecret("work");
   }
 
   workCard.addEventListener("click", showAchievement);
@@ -1715,6 +1942,125 @@
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showAchievement(); }
   });
   achEl.addEventListener("click", () => { clearTimeout(achTimer); hideAchievement(); });   // click the popup to dismiss it
+
+  /* =====================================================
+     EXTRAS (scroll progress, nav, spotlight, stars, card glow, secrets counter)
+     ===================================================== */
+
+  /* ---- Secrets counter: remembers which easter eggs you found (in this browser) ---- */
+  const SECRET_TOTAL = 7;
+  const secretsEl = document.getElementById("secrets");
+  let secretsFound = [];
+  try { secretsFound = JSON.parse(localStorage.getItem("secretsFound") || "[]"); } catch (err) { secretsFound = []; }
+  function renderSecrets() {
+    const n = secretsFound.length;
+    secretsEl.textContent = n >= SECRET_TOTAL ? "🏆 All secrets found" : "🔒 Secrets found: " + n + "/" + SECRET_TOTAL;
+    secretsEl.classList.toggle("done", n >= SECRET_TOTAL);
+  }
+  function foundSecret(id) {
+    if (secretsFound.indexOf(id) !== -1) return;
+    secretsFound.push(id);
+    try { localStorage.setItem("secretsFound", JSON.stringify(secretsFound)); } catch (err) {}
+    renderSecrets();
+    if (secretsFound.length >= SECRET_TOTAL) {
+      setTimeout(() => {
+        toast("🏆 You found every secret. Legend.");
+        confetti(window.innerWidth / 2, window.innerHeight / 3, 90);
+      }, 900);
+    }
+  }
+  renderSecrets();
+
+  /* ---- Scroll progress bar, floating nav, back-to-top, current section highlight ---- */
+  (function () {
+    const bar = document.getElementById("progress");
+    const nav = document.getElementById("nav");
+    const toTop = document.getElementById("totop");
+    const links = Array.from(nav.querySelectorAll("a"));
+    const targets = links.map((a) => document.querySelector(a.getAttribute("href")));
+    let ticking = false;
+    function update() {
+      ticking = false;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const y = window.scrollY;
+      bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
+      nav.classList.toggle("show", y > window.innerHeight * 0.6);
+      toTop.classList.toggle("show", y > window.innerHeight * 1.2);
+      let cur = -1;
+      targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top < window.innerHeight * 0.4) cur = i; });
+      links.forEach((a, i) => {
+        a.classList.toggle("active", i === cur);
+        if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+      });
+    }
+    window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+    toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
+  })();
+
+  /* ---- Soft spotlight that follows the mouse (only on devices with a real mouse) ---- */
+  if (window.matchMedia("(pointer: fine)").matches && !reduceMotion) {
+    const spot = document.getElementById("spot");
+    window.addEventListener("pointermove", (e) => {
+      spot.style.setProperty("--sx", e.clientX + "px");
+      spot.style.setProperty("--sy", e.clientY + "px");
+    }, { passive: true });
+  }
+
+  /* ---- Light that follows the mouse across each card ---- */
+  document.querySelectorAll(".buddy, .goal, .fact, .car, .project, .link").forEach((card) => {
+    const g = document.createElement("span");
+    g.className = "glint";
+    g.setAttribute("aria-hidden", "true");
+    card.appendChild(g);
+    card.classList.add("has-glint");
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  });
+
+  /* ---- Twinkling stars drifting up in the background ---- */
+  (function () {
+    const c = document.getElementById("stars");
+    if (!c || reduceMotion) return;
+    const ctx = c.getContext("2d");
+    let w = 0, h = 0, dpr = 1, stars = [], running = true, resizeTimer;
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = c.width = Math.round(window.innerWidth * dpr);
+      h = c.height = Math.round(window.innerHeight * dpr);
+      const n = Math.min(120, Math.round(window.innerWidth * window.innerHeight / 14000));
+      stars = Array.from({ length: n }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        r: (Math.random() * 1.3 + 0.4) * dpr,
+        v: (Math.random() * 0.25 + 0.05) * dpr,
+        p: Math.random() * 6.28,
+        col: Math.random() < 0.3 ? "194,104,236" : "169,210,255"
+      }));
+    }
+    function frame(t) {
+      if (!running) return;
+      ctx.clearRect(0, 0, w, h);
+      for (const s of stars) {
+        s.y -= s.v;
+        if (s.y < -6) { s.y = h + 6; s.x = Math.random() * w; }
+        const a = 0.25 + 0.35 * Math.sin(t / 900 + s.p);
+        ctx.fillStyle = "rgba(" + s.col + "," + a.toFixed(3) + ")";
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
+      }
+      requestAnimationFrame(frame);
+    }
+    size();
+    requestAnimationFrame(frame);
+    window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(size, 200); });
+    document.addEventListener("visibilitychange", () => {
+      running = !document.hidden;
+      if (running) requestAnimationFrame(frame);
+    });
+  })();
 
   /* ---- A hello for anyone who opens the developer console ---- */
   console.log("%cHey, you found the console 👀", "color:#70A1E2;font-size:16px;font-weight:bold");
