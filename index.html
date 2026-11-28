@@ -674,7 +674,8 @@
 
 
   /* ---------- Easter eggs ---------- */
-  .avatar { user-select: none; }
+  .avatar { user-select: none; overflow: hidden; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; pointer-events: none; }
 
   /* The dream car card is clickable */
   .car { cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -2086,13 +2087,25 @@
       img.src = src;
     });
 
+    // looks in the main folder AND in images/, and accepts .png, .jpg or .webp
+    const FOLDERS = [FAVICON_FOLDER, "images/"].filter((f, i, a) => a.indexOf(f) === i);
+    const EXTS = [FAVICON_EXT, ".jpg", ".jpeg", ".webp"].filter((x, i, a) => a.indexOf(x) === i);
+    async function firstExisting(folder, base) {
+      for (const ext of EXTS) {
+        const p = folder + base + ext;
+        if (await exists(p)) return p;
+      }
+      return null;
+    }
     const found = [];
-    const main = FAVICON_FOLDER + FAVICON_NAME + FAVICON_EXT;
-    if (await exists(main)) found.push(main);
-    for (let n = 1; n <= FAVICON_MAX_ALTS; n++) {
-      const alt = FAVICON_FOLDER + FAVICON_NAME + "Alt" + n + FAVICON_EXT;
-      if (!(await exists(alt))) break;
-      found.push(alt);
+    for (const folder of FOLDERS) {
+      const main = await firstExisting(folder, FAVICON_NAME);
+      if (main) found.push(main);
+      for (let n = 1; n <= FAVICON_MAX_ALTS; n++) {
+        const alt = await firstExisting(folder, FAVICON_NAME + "Alt" + n);
+        if (!alt) break;
+        found.push(alt);
+      }
     }
     if (!found.length) return;   // nothing uploaded yet, so the built-in H icon stays
 
@@ -2108,6 +2121,15 @@
     link.rel = "icon";
     link.href = pick;
     document.head.appendChild(link);
+
+    // use the same picture as the big profile picture at the top of the page
+    const av = document.getElementById("avatar");
+    if (av) {
+      const img = new Image();
+      img.alt = "HappyGuy";
+      img.onload = () => { av.textContent = ""; av.appendChild(img); };
+      img.src = pick;
+    }
   })();
 </script>
 </body>
