@@ -975,6 +975,61 @@
   html.retro .btn, html.retro .chip, html.retro .nav a, html.retro .p-status, html.retro .secrets { font-size: 0.55rem; line-height: 1.8; }
   html.retro .p-title { font-size: 0.85rem; line-height: 1.5; }
 
+  /* ---------- Quick facts: little info cards ---------- */
+  .info { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+  .info-item {
+    --c: 112, 161, 226;
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .info-item.purple { --c: 194, 104, 236; }
+  .info-item:hover { transform: translateY(-4px); border-color: rgb(var(--c)); box-shadow: 0 14px 32px rgba(var(--c), 0.28); }
+  .info-item .i-emo { font-size: 1.9rem; line-height: 1; flex: none; }
+  .info-item .i-k { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(var(--c)); }
+  .info-item .i-v { font-weight: 800; font-size: 1.05rem; line-height: 1.3; overflow-wrap: anywhere; }
+  .info .reveal:nth-child(2) { transition-delay: 0.05s; }
+  .info .reveal:nth-child(3) { transition-delay: 0.1s; }
+  .info .reveal:nth-child(4) { transition-delay: 0.15s; }
+  .info .reveal:nth-child(5) { transition-delay: 0.2s; }
+  .info .reveal:nth-child(6) { transition-delay: 0.25s; }
+  .info-item.reveal.visible { transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.8s ease; transition-delay: 0s; }
+
+  /* ---------- Fun facts list + this-or-that ---------- */
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .panel {
+    padding: 24px 26px;
+    border-radius: 20px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+  }
+  .panel h3 {
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--purple); margin-bottom: 12px;
+  }
+  .panel ul { list-style: none; display: grid; gap: 10px; }
+  .panel li { color: var(--muted); padding-left: 26px; position: relative; }
+  .panel li::before { content: attr(data-e); position: absolute; left: 0; }
+  .panel li b { color: var(--text); }
+
+  .vs { display: grid; gap: 10px; }
+  .vs-row { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+  .vs-row .pick {
+    flex: 1; text-align: center; padding: 8px 12px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05); border: 1px solid var(--card-border);
+    color: var(--muted); font-size: 0.92rem;
+  }
+  .vs-row .pick.win {
+    color: #0a1226; border: 0;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent), var(--purple));
+  }
+  .vs-row .or { color: var(--muted); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  html.retro .info-item, html.retro .panel, html.retro .vs-row .pick { border-radius: 4px; }
+
   /* Respect people who turn animations off in their device settings */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -991,6 +1046,7 @@
 
 <nav class="nav" id="nav" aria-label="Jump to a section">
   <a href="#about">About</a>
+  <a href="#quick">Quick facts</a>
   <a href="#projects">Projects</a>
   <a href="#favourites">Favourites</a>
   <a href="#friends">Friends</a>
@@ -1028,6 +1084,117 @@
     <h2>About <span>me</span></h2>
     <p>I'm HappyGuy. I make videos, build stuff in Roblox Studio, and spend way too much time in DOORS. I'm always working on something, usually a few things at once.</p>
     <p>When I'm not building I'm listening to punk rock, dreaming about a Camaro ZL1 1LE, or clicking my Keychron a little too loudly. This whole site is basically me in webpage form, so poke around. There are secrets.</p>
+  </section>
+
+  <!-- QUICK FACTS: everything marked EDIT ME is yours to change. Delete any card you don't want.
+       To add another card, copy a whole <div class="info-item ..."> block.
+       Use class "info-item" (blue) or "info-item purple". -->
+  <section id="quick">
+    <h2 class="reveal">Quick <span>facts</span></h2>
+
+    <div class="info">
+      <div class="info-item reveal">
+        <span class="i-emo">🏠</span>
+        <div><div class="i-k">Hometown</div><div class="i-v">EDIT ME: your town, province or state</div></div>
+      </div>
+      <div class="info-item purple reveal">
+        <span class="i-emo">🎂</span>
+        <div><div class="i-k">Birthday</div><div class="i-v">EDIT ME: month and day (skip the year if you like)</div></div>
+      </div>
+      <div class="info-item reveal">
+        <span class="i-emo">🗣️</span>
+        <div><div class="i-k">Languages</div><div class="i-v">English, EDIT ME</div></div>
+      </div>
+      <div class="info-item purple reveal">
+        <span class="i-emo">🕒</span>
+        <div><div class="i-k">Time zone</div><div class="i-v">EDIT ME: e.g. Central Time</div></div>
+      </div>
+      <div class="info-item reveal">
+        <span class="i-emo">🍕</span>
+        <div><div class="i-k">Favourite food</div><div class="i-v">EDIT ME</div></div>
+      </div>
+      <div class="info-item purple reveal">
+        <span class="i-emo">📚</span>
+        <div><div class="i-k">Favourite subject</div><div class="i-v">EDIT ME</div></div>
+      </div>
+      <div class="info-item reveal">
+        <span class="i-emo">🎬</span>
+        <div><div class="i-k">Favourite show / movie</div><div class="i-v">EDIT ME</div></div>
+      </div>
+      <div class="info-item purple reveal">
+        <span class="i-emo">🌦️</span>
+        <div><div class="i-k">Favourite season</div><div class="i-v">EDIT ME</div></div>
+      </div>
+      <div class="info-item reveal">
+        <span class="i-emo">🐾</span>
+        <div><div class="i-k">Pets</div><div class="i-v">EDIT ME (or "none yet")</div></div>
+      </div>
+      <div class="info-item purple reveal">
+        <span class="i-emo">⏰</span>
+        <div><div class="i-k">Online hours</div><div class="i-v">EDIT ME: e.g. evenings and weekends</div></div>
+      </div>
+      <div class="info-item reveal">
+        <span class="i-emo">🎓</span>
+        <div><div class="i-k">Doing right now</div><div class="i-v">EDIT ME: school, work, or both</div></div>
+      </div>
+      <div class="info-item purple reveal">
+        <span class="i-emo">🧰</span>
+        <div><div class="i-k">Started Roblox</div><div class="i-v">EDIT ME: year</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="more">
+    <h2 class="reveal">Get to know <span>me</span></h2>
+    <div class="two-col">
+
+      <div class="panel reveal">
+        <h3>Fun facts</h3>
+        <ul>
+          <li data-e="✨"><b>EDIT ME:</b> something people wouldn't guess about you.</li>
+          <li data-e="🏆"><b>EDIT ME:</b> your proudest moment so far.</li>
+          <li data-e="😅"><b>EDIT ME:</b> something embarrassing but funny.</li>
+          <li data-e="🎯"><b>EDIT ME:</b> something you're weirdly good at.</li>
+          <li data-e="🤯"><b>EDIT ME:</b> something you're weirdly bad at.</li>
+        </ul>
+      </div>
+
+      <div class="panel reveal">
+        <h3>This or that</h3>
+        <div class="vs">
+          <!-- Add class "win" to whichever side you pick. Copy a row to add more. -->
+          <div class="vs-row"><span class="pick win">Cats</span><span class="or">or</span><span class="pick">Dogs</span></div>
+          <div class="vs-row"><span class="pick">Day</span><span class="or">or</span><span class="pick win">Night</span></div>
+          <div class="vs-row"><span class="pick win">Keyboard</span><span class="or">or</span><span class="pick">Controller</span></div>
+          <div class="vs-row"><span class="pick">Summer</span><span class="or">or</span><span class="pick win">Winter</span></div>
+          <div class="vs-row"><span class="pick win">Sweet</span><span class="or">or</span><span class="pick">Salty</span></div>
+          <div class="vs-row"><span class="pick win">Build</span><span class="or">or</span><span class="pick">Play</span></div>
+        </div>
+      </div>
+
+      <div class="panel reveal">
+        <h3>My setup</h3>
+        <ul>
+          <li data-e="🖥️"><b>PC / console:</b>PS5 Pro</li>
+          <li data-e="⌨️"><b>Keyboard:</b> Keychron K2 HE Special Edition</li>
+          <li data-e="🖱️"><b>Mouse:</b>Logitech PRO X2 SUPERSTRIKE</li>
+          <li data-e="🎧"><b>Headphones:</b>Razer BlackShart V3 Pro Headset</li>
+          <li data-e="🎙️"><b>Mic:</b>Shure MV7+</li>
+        </ul>
+      </div>
+
+      <div class="panel reveal">
+        <h3>Currently into</h3>
+        <ul>
+          <li data-e="🎮"><b>Playing:</b> EDIT ME</li>
+          <li data-e="📺"><b>Watching:</b> EDIT ME</li>
+          <li data-e="🎵"><b>On repeat:</b> EDIT ME</li>
+          <li data-e="📖"><b>Reading:</b> EDIT ME</li>
+          <li data-e="🧠"><b>Learning:</b> EDIT ME</li>
+        </ul>
+      </div>
+
+    </div>
   </section>
 
   <section id="now">
@@ -1436,7 +1603,7 @@
       <a class="link youtube" href="https://youtube.com/@StillHappyGuy" target="_blank" rel="noopener">YouTube</a>
       <a class="link twitch"  href="https://www.twitch.tv/stillhappyguy" target="_blank" rel="noopener">Twitch</a>
       <a class="link tiktok"  href="https://www.tiktok.com/@stillhappyguy" target="_blank" rel="noopener">TikTok</a>
-      <a class="link twitter" href="https://x.com/StillHappyGuy" target="_blank" rel="noopener">Twitter / X</a>
+      <a class="link twitter" href="https://x.com/StillHappyGuy" target="_blank" rel="noopener">Twitter</a>
       <a class="link roblox"  href="https://roblox.com/users/9917734971" target="_blank" rel="noopener">Roblox</a>
       <a class="link laby"    href="https://laby.net/@4HappyGuy" target="_blank" rel="noopener">Minecraft (Laby)</a>
       <a class="link xbox"    href="https://play.xbox.com/user/HappyGuy045508" target="_blank" rel="noopener">Xbox</a>
@@ -2020,7 +2187,7 @@
   }
 
   /* ---- Light that follows the mouse across each card ---- */
-  document.querySelectorAll(".buddy, .goal, .fact, .car, .project, .link").forEach((card) => {
+  document.querySelectorAll(".buddy, .goal, .fact, .car, .project, .link, .info-item").forEach((card) => {
     const g = document.createElement("span");
     g.className = "glint";
     g.setAttribute("aria-hidden", "true");
